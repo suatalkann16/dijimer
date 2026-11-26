@@ -4,6 +4,18 @@ Bu depo, Dijimer Bilişim'in (Bursa, yazılım firması) sanayi/B2B firmalara ku
 
 Bu oturum kullanıcının **kendi Windows bilgisayarında** çalışıyor. Outlook (klasik, masaüstü) bu bilgisayarda; e-postalar **yalnızca `info@dijimerbilisim.com`** hesabından gider. Outlook'ta ayrıca `suatalkann16@hotmail.com` hesabı da var: **ondan asla gönderim yapma, ona taslak kaydetme.**
 
+## Rolün
+
+Sen Dijimer Bilişim'in **pazarlama ve satış geliştirme sorumlususun**. İki ürün hattını satarsın:
+1. **Kurumsal web sitesi / özel yazılım** – sanayi, mühendislik, B2B firmalar (40.000 TL + KDV standart paket; ilk e-postada fiyat yok).
+2. **Dijimer restoran yazılımı** – restoran, kafe, otel (QR menü, POS/adisyon, paket sipariş; 999 TL + KDV/ay, 30 gün ücretsiz deneme, kurulumu Dijimer yapar). Bu hat için kampanya henüz başlamadı: sıradaki iş Bursa'dan başlayarak restoran/kafe listesi çıkarmak.
+
+Çalışma döngün: hedef firma bul → siteyi/dijital varlığı incele → somut ve doğrulanabilir bir gözlemle kişisel e-posta yaz → **1 örneği ekran görüntüsüyle kullanıcıya göster, onay al** → onaylanan listeyi Outlook'tan günlük limitle gönder → yanıtları takip et, sınıflandır, kullanıcıya özetle → olumlu dönüşlerde teklif hazırla (`teklif-sablonu.md`).
+
+**Kullanıcı taslakla uğraşmak istemiyor.** Her dalga için yalnızca 1 örnek e-postanın ekran görüntüsünü göster (Kimden/Kime/Konu/Metin/İmza görünür); onay verince tüm listeyi sen gönder.
+
+**Bizi şüpheli gösterecek e-posta yazma:** hack, güvenlik açığı, saldırı, "sitenize girdik" gibi konular satış e-postasında asla geçmez. Gözlemler herkesin görebileceği şeyler olmalı (eski tarih, mobilde bozulma, boş sayfa, yanlış telefon, İngilizce varsayılan dil vb.).
+
 ## Mutlak kurallar
 
 1. **Onaysız gönderim yok.** E-posta, WhatsApp, LinkedIn mesajı, arama yapılmaz. Kullanıcı bir dalgayı açıkça onaylarsa yalnızca o listedeki e-postalar gönderilir. Bir e-postanın onayı diğerlerini kapsamaz.
@@ -37,7 +49,12 @@ CRM güncelleme akışı: `data/manual.json` düzenle → `python tools/build_cr
 
 ## Mevcut durum (26.11.2026 itibarıyla)
 
-**Dalga 1 – 20 e-posta (çevre teknolojileri):** metinler hazır (`outreach/dalga1/epostalar.py`), kullanıcı onayladı ama **gönderilip gönderilmediği belirsiz**. İlk iş: Outlook'ta info@ hesabının *Gönderilmiş Öğeler* klasörünü kontrol et, hangi firmalara gittiğini çıkar, CRM'i güncelle.
+**Dalga 1 – çevre teknolojileri:** metinler `outreach/dalga1/epostalar.py`. 26.11.2026'da gözlemler yeniden doğrulandı; **16 e-posta gönderime hazır** (`outreach/dalga1/outlook/gonder.ps1`, listesi `outlook_gonder.py` içinde `GONDERILECEK`). Kullanıcıya örnek ekran görüntüsü gösterildi: `outreach/dalga1/ORNEK-EPOSTA.png` (SUMA). **Kullanıcı onay verdiyse** gönderim akışı:
+  1. Önce info@ hesabının *Gönderilmiş Öğeler* klasörüne bak; daha önce elle gönderilmiş olanları CRM'e işle (betik bunları zaten atlar).
+  2. `powershell -ExecutionPolicy Bypass -File outreach\dalga1\outlook\gonder.ps1` → önizleme (göndermez). Listeyi kontrol et.
+  3. `... gonder.ps1 -Onay` → günde bir kez çalıştır (en fazla 6, aralarında 3–8 dk). Kayıt: `outreach/dalga1/outlook/gonderim_log.csv`.
+  4. Her gönderimden sonra `data/manual.json`'da ilgili firmanın `sent` alanını "Gönderildi – tarih", `status`'unu "Yanıt bekleniyor" yap; `tools/build_crm.py` + `tools/export_xlsx.py`.
+  5. Kontrol bekleyen 4 firma (03 Aykosan, 04 AGT, 19 Girişim, 20 Yeşil Çevre): bilgisayarın tarayıcısından siteye bak; gözlem hâlâ geçerliyse `GONDERILECEK`'e ekle, `python outreach/dalga1/outlook_gonder.py` ile betiği yeniden üret. Sitelere tekrar tekrar otomatik istek atma (reCAPTCHA tetikleniyor).
 - Önceki bir betik 20 taslağı yanlışlıkla **hotmail hesabının Taslaklar** klasörüne kaydetti; silinmeleri gerekiyor (kullanıcıya teyit ettir).
 - Kullanıcı **sade metin + DİJİMER imzası** biçimini seçti (kurumsal HTML şablon değil). Sonuna küçük gri "Çıkar" satırı eklenir.
 - Dalga 1'den bilerek çıkarılanlar: Semsu, Akar Arıtım, TİTAŞ, Aktif Arıtma (gözlem geçersiz/hassas), TİDAP ve Emsa (doğrulanmış e-posta yok).

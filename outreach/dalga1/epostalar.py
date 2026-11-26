@@ -58,7 +58,7 @@ EPOSTALAR = [
   konu="Burkasan'ın ana sayfası için Bursa'dan bir öneri",
   selam="Merhaba Burkasan ekibi,",
   p=["Bursa'dan Dijimer Bilişim olarak yazıyorum. Burkasan'ın 2005'ten bu yana Bursa'nın öncü lisanslı atık yönetimi firmalarından biri olduğunu ve elektronik atıktan ambalaj atığına kadar geniş bir hizmet verdiğini biliyoruz.",
-     "Bizim denememizde sitenizin ana sayfası ilk ekranda yalnızca firma adı ve \"Contact Us\" düğmesiyle açıldı; menü de varsayılan olarak İngilizce geliyor. Hizmetlerinizi, lisans ve belgelerinizi ve atık kabul talep formunu ilk ekranda gösteren Türkçe ve İngilizce bir yapı, LinkedIn ve Instagram'daki aktif varlığınızı daha iyi tamamlar. Aynı şehirde olduğumuz için yüz yüze görüşmek de mümkün."]),
+     "Sitenizi incelediğimizde varsayılan dilin İngilizce olduğunu, menünün ve içeriğin Türkçe yerine İngilizce açıldığını gördük. Bursa ve çevresindeki sanayici müşterileriniz için hizmetlerinizi, lisans ve belgelerinizi ve atık kabul talep formunu Türkçe olarak öne çıkaran, İngilizce sürümü de koruyan bir yapı LinkedIn ve Instagram'daki aktif varlığınızı daha iyi tamamlar. Aynı şehirde olduğumuz için yüz yüze görüşmek de mümkün."]),
  dict(id="11", firma="Seren Mühendislik", alici="info@serenmuhendislik.com.tr",
   konu="Seren Mühendislik'in imalat gücünü dijitalde göstermek",
   selam="Merhaba Seren Mühendislik ekibi,",
