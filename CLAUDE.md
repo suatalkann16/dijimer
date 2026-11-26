@@ -58,7 +58,7 @@ CRM güncelleme akışı: `data/manual.json` düzenle → `python tools/build_cr
 - Önceki bir betik 20 taslağı yanlışlıkla **hotmail hesabının Taslaklar** klasörüne kaydetti; silinmeleri gerekiyor (kullanıcıya teyit ettir).
 - Kullanıcı **sade metin + DİJİMER imzası** biçimini seçti (kurumsal HTML şablon değil). Sonuna küçük gri "Çıkar" satırı eklenir.
 - Dalga 1'den bilerek çıkarılanlar: Semsu, Akar Arıtım, TİTAŞ, Aktif Arıtma (gözlem geçersiz/hassas), TİDAP ve Emsa (doğrulanmış e-posta yok).
-- **Açık soru:** Natro'da `dijimerbilisim.com` için DKIM açık mı? (E-postalar Natro Kurumsal E-posta, MX: kurumsaleposta.com. SPF ve DMARC p=none mevcut.) Gönderimden önce kullanıcıya sor.
+- **E-posta altyapısı (26.11.2026 kontrol edildi):** Natro Kurumsal E-posta (MX: mx-01/mx-02.kurumsaleposta.com). DKIM açık, seçici `ntr` (`ntr._domainkey.dijimerbilisim.com`). DMARC tek kayıt: `v=DMARC1; p=none; rua=mailto:info@dijimerbilisim.com` (hatalı ikinci kayıt Natro talebiyle silindi). SPF Natro'yu kapsıyor; Natro IP'lerin kara listede olmadığını teyit etti. Kalan tek adım: kullanıcı info@'dan Gmail'e deneme e-postası atıp "Orijinali göster"de SPF/DKIM/DMARC = PASS görmeli.
 
 **Çevre Yapı Arıtma (Bursa)** – ayrı ve sıcak fırsat, ayrıntı `musteriler/cevre-yapi/DEVIR-NOTU.md`:
 - 20.11.2026'da info@ ve finans@cevre-yapi.com'a tanıtım e-postası gönderildi, yanıt bekleniyor.
